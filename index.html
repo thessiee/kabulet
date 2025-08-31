@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kim Daha Çok Seviyor?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffeef2;
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5em;
+      color: #d33682;
+      margin-top: 60px;
+    }
+
+    .answer {
+      display: inline-block;
+      margin: 40px;
+      position: absolute;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    #salim {
+      font-size: 24px;
+      color: #2aa198;
+      left: 40%;
+      top: 200px;
+    }
+
+    #sibel {
+      font-size: 24px;
+      color: #d33682;
+      left: 50%;
+      top: 200px;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Heart_corazón.svg/1024px-Heart_corazón.svg.png') no-repeat center;
+      background-size: contain;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { bottom: -20px; opacity: 0; }
+      50% { opacity: 1; }
+      100% { bottom: 100vh; opacity: 0; }
+    }
+
+    #finalMessage {
+      display: none;
+      font-size: 1.5em;
+      color: #d33682;
+      margin-top: 40px;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    #login {
+      margin-top: 100px;
+    }
+
+    input[type="password"] {
+      padding: 10px;
+      font-size: 1em;
+      border: 2px solid #d33682;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #d33682;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    button:hover {
+      background-color: #c0256f;
+    }
+  </style>
+</head>
+<body>
+  <div id="login">
+    <h2>Favori meyve? 💖</h2>
+    <input type="password" id="password" placeholder="Şifreyi girin">
+    <button onclick="checkPassword()">Giriş</button>
+    <p id="error" style="color: red;"></p>
+  </div>
+
+  <div id="mainContent" style="display: none;">
+    <h1>Kim daha çok seviyor?</h1>
+    <div class="answer" id="salim" onclick="salimClicked()">Salim</div>
+    <div class="answer" id="sibel" onmouseover="sibelKacti()">Sibel</div>
+    <div id="finalMessage">💖 Sonunda kabul etmen ne hoş, seni senden bile daha çok seviyorum sevgilim. 💖</div>
+  </div>
+
+  <script>
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      const error = document.getElementById("error");
+      if (input === "karpuz") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+      } else {
+        error.textContent = "Bu kalbe erişim iznin yok 😢";
+      }
+    }
+
+    let salimSize = 24;
+    const salim = document.getElementById("salim");
+    const sibel = document.getElementById("sibel");
+    const finalMessage = document.getElementById("finalMessage");
+
+    function sibelKacti() {
+      sibel.style.left = Math.random() * window.innerWidth + "px";
+      sibel.style.top = Math.random() * window.innerHeight + "px";
+      salimSize += 2;
+      salim.style.fontSize = salimSize + "px";
+    }
+
+    function salimClicked() {
+      finalMessage.style.display = "block";
+
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+</body>
+</html>
